@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mon E-commerce</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="/" class="logo">MonShop</a>
+            <div class="nav-links">
+                <a href="/">Accueil</a>
+                <a href="/products">Produits</a>
+                <a href="/cart">
+                    <i class="fas fa-shopping-cart"></i>
+                    Panier
+                </a>
+                <a href="/admin">Admin</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>Bienvenue dans notre boutique</h1>
+            <p>Découvrez nos produits exclusifs</p>
+            <a href="/products" class="btn">Voir les produits</a>
+        </div>
+    </section>
+
+    <!-- Produits en vedette -->
+    <section class="featured-products">
+        <div class="container">
+            <h2>Produits Populaires</h2>
+            <div id="featured-products" class="products-grid">
+                <!-- Produits chargés via JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 MonShop. Tous droits réservés.</p>
+        </div>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+    <script>
+        // Charger les produits vedettes
+        fetch('/api/products')
+            .then(response => response.json())
+            .then(products => {
+                const container = document.getElementById('featured-products');
+                products.slice(0, 4).forEach(product => {
+                    container.innerHTML += `
+                        <div class="product-card">
+                            <img src="${product.image || 'https://via.placeholder.com/300'}" alt="${product.name}">
+                            <h3>${product.name}</h3>
+                            <p>${product.description.substring(0, 100)}...</p>
+                            <div class="price">€${product.price.toFixed(2)}</div>
+                            <button onclick="addToCart(${product.id})" class="btn">
+                                <i class="fas fa-cart-plus"></i> Ajouter
+                            </button>
+                        </div>
+                    `;
+                });
+            });
+    </script>
+</body>
+</html>

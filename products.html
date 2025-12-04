@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tous les produits</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <a href="/" class="logo">MonShop</a>
+            <div class="nav-links">
+                <a href="/">Accueil</a>
+                <a href="/products">Produits</a>
+                <a href="/cart">
+                    <i class="fas fa-shopping-cart"></i>
+                    Panier
+                </a>
+                <a href="/admin">Admin</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <h1>Nos Produits</h1>
+        <div class="products-grid">
+            {% for product in products %}
+            <div class="product-card">
+                <img src="{{ product.image if product.image else 'https://via.placeholder.com/300' }}" 
+                     alt="{{ product.name }}">
+                <h3>{{ product.name }}</h3>
+                <p>{{ product.description[:100] if product.description else 'Pas de description' }}</p>
+                <div class="price">€{{ "%.2f"|format(product.price) }}</div>
+                <button class="btn add-to-cart-btn" data-product-id="{{ product.id }}">
+                    <i class="fas fa-cart-plus"></i> Ajouter au panier
+                </button>
+            </div>
+            {% else %}
+            <p>Aucun produit disponible pour le moment.</p>
+            {% endfor %}
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+    <script>
+        // Ajouter des écouteurs d'événements pour tous les boutons "Ajouter au panier"
+        document.querySelectorAll('.add-to-cart-btn').forEach(button => {
+            button.addEventListener('click', function() {
+                const productId = this.getAttribute('data-product-id');
+                addToCart(parseInt(productId));
+            });
+        });
+    </script>
+</body>
+</html>

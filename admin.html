@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin - Générer Produits</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <a href="/" class="logo">MonShop</a>
+            <div class="nav-links">
+                <a href="/">Accueil</a>
+                <a href="/products">Produits</a>
+                <a href="/cart">Panier</a>
+                <a href="/admin">Admin</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <h1>Générateur de Produits</h1>
+        
+        <div class="admin-form">
+            <div class="form-group">
+                <label for="name">Nom du produit:</label>
+                <input type="text" id="name" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="price">Prix (€):</label>
+                <input type="number" id="price" step="0.01" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="description">Description:</label>
+                <textarea id="description" rows="4"></textarea>
+            </div>
+            
+            <div class="form-group">
+                <label for="image">URL de l'image:</label>
+                <input type="url" id="image" placeholder="https://example.com/image.jpg">
+            </div>
+            
+            <div class="form-group">
+                <label for="category">Catégorie:</label>
+                <input type="text" id="category" placeholder="Électronique, Vêtements, etc.">
+            </div>
+            
+            <button onclick="generateProduct()" class="btn">Créer le produit</button>
+        </div>
+        
+        <h2>Produits existants</h2>
+        <div id="existing-products" class="products-grid">
+            <!-- Produits chargés via JavaScript -->
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+    <script>
+        // Charger les produits existants
+        fetch('/api/products')
+            .then(response => response.json())
+            .then(products => {
+                const container = document.getElementById('existing-products');
+                products.forEach(product => {
+                    container.innerHTML += `
+                        <div class="product-card">
+                            <img src="${product.image || 'https://via.placeholder.com/300'}" alt="${product.name}">
+                            <h3>${product.name}</h3>
+                            <p>${product.description.substring(0, 100)}...</p>
+                            <div class="price">€${product.price.toFixed(2)}</div>
+                        </div>
+                    `;
+                });
+            });
+    </script>
+</body>
+</html>

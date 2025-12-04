@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panier</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <a href="/" class="logo">MonShop</a>
+            <div class="nav-links">
+                <a href="/">Accueil</a>
+                <a href="/products">Produits</a>
+                <a href="/cart">
+                    <i class="fas fa-shopping-cart"></i>
+                    Panier
+                </a>
+                <a href="/admin">Admin</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <h1>Votre Panier</h1>
+        
+        {% if cart %}
+        <div class="cart-items">
+            {% for item in cart %}
+            <div class="cart-item">
+                <img src="{{ item.product.image or 'https://via.placeholder.com/300' }}" alt="{{ item.product.name }}">
+                <div class="cart-item-info">
+                    <h3>{{ item.product.name }}</h3>
+                    <p>{{ item.product.description[:100] }}...</p>
+                    <div class="price">€{{ "%.2f"|format(item.product.price) }}</div>
+                    <p>Quantité: {{ item.quantity }}</p>
+                    <p>Sous-total: €{{ "%.2f"|format(item.subtotal) }}</p>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        
+        <div class="cart-total">
+            <p>Total: €{{ "%.2f"|format(total) }}</p>
+            <button class="btn">Passer la commande</button>
+        </div>
+        {% else %}
+        <p>Votre panier est vide.</p>
+        <a href="/products" class="btn">Voir les produits</a>
+        {% endif %}
+    </div>
+</body>
+</html>
